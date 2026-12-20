@@ -1,9 +1,19 @@
-function MyCoursesPage() {
-  return (
-    <section className="page-card">
-      <h1>My Courses</h1>
+import CourseGrid from "../components/course/CourseGrid";
+import { courses, enrolledCourseIds } from "../data/courses";
 
-      <p>Các khóa học đã tham gia sẽ được hiển thị tại đây.</p>
+function MyCoursesPage() {
+  const myCourses = courses.filter((course) =>
+    enrolledCourseIds.includes(course.id),
+  );
+
+  return (
+    <section>
+      <div className="page-heading">
+        <h1>My Courses</h1>
+        <p>Manage and continue your enrolled courses.</p>
+      </div>
+
+      <CourseGrid courses={myCourses} />
     </section>
   );
 }

@@ -1,9 +1,19 @@
-function FavoritesPage() {
-  return (
-    <section className="page-card">
-      <h1>Favorite Courses</h1>
+import CourseGrid from "../components/course/CourseGrid";
+import { courses, favoriteCourseIds } from "../data/courses";
 
-      <p>Các khóa học yêu thích sẽ được hiển thị tại đây.</p>
+function FavoritesPage() {
+  const favoriteCourses = courses.filter((course) =>
+    favoriteCourseIds.includes(course.id),
+  );
+
+  return (
+    <section>
+      <div className="page-heading">
+        <h1>Favorite Courses</h1>
+        <p>Courses you've saved for later.</p>
+      </div>
+
+      <CourseGrid courses={favoriteCourses} />
     </section>
   );
 }
