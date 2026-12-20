@@ -1,15 +1,15 @@
-import { Link } from "react-router-dom";
+import CourseGrid from "../components/course/CourseGrid";
+import { courses } from "../data/courses";
 
 function CoursesPage() {
   return (
-    <section className="page-card">
-      <h1>Explore Courses</h1>
+    <section>
+      <div className="page-heading">
+        <h1>Explore Courses</h1>
+        <p>Discover new skills and advance your career path.</p>
+      </div>
 
-      <p>Danh sách khóa học sẽ được hiển thị tại đây.</p>
-
-      <Link to="/courses/1" className="button">
-        Xem khóa học mẫu
-      </Link>
+      <CourseGrid courses={courses} />
     </section>
   );
 }
