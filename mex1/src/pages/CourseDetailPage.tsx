@@ -1,21 +1,27 @@
 import { Link, useParams } from "react-router-dom";
+import CourseDetail from "../components/course/CourseDetail";
+import { courses } from "../data/courses";
 
 function CourseDetailPage() {
   const { id } = useParams();
 
-  return (
-    <section className="page-card">
-      <h1>Course Detail</h1>
+  const course = courses.find((item) => String(item.id) === id);
 
-      <p>ID khóa học: {id}</p>
+  if (!course) {
+    return (
+      <section className="page-card">
+        <h1>Không tìm thấy khóa học</h1>
 
-      <p>Nội dung chi tiết khóa học sẽ được bổ sung sau.</p>
+        <p>Khóa học bạn muốn xem không tồn tại.</p>
 
-      <Link to="/courses" className="button">
-        Quay lại danh sách
-      </Link>
-    </section>
-  );
+        <Link to="/courses" className="button">
+          Quay về danh sách
+        </Link>
+      </section>
+    );
+  }
+
+  return <CourseDetail course={course} />;
 }
 
 export default CourseDetailPage;
