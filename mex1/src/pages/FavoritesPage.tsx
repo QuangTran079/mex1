@@ -1,5 +1,5 @@
+import { Link } from "react-router-dom";
 import CourseGrid from "../components/course/CourseGrid";
-import { favoriteCourseIds } from "../data/courses";
 import { useAppSelector } from "../store/hooks";
 
 function FavoritesPage() {
@@ -7,8 +7,12 @@ function FavoritesPage() {
     (state) => state.courses.items,
   );
 
+  const favoriteIds = useAppSelector(
+    (state) => state.favorites.ids,
+  );
+
   const favoriteCourses = courses.filter((course) =>
-    favoriteCourseIds.includes(course.id),
+    favoriteIds.includes(course.id),
   );
 
   return (
@@ -18,7 +22,19 @@ function FavoritesPage() {
         <p>Courses you've saved for later.</p>
       </div>
 
-      <CourseGrid courses={favoriteCourses} />
+      {favoriteCourses.length === 0 ? (
+        <div className="course-empty">
+          <h2>No favorites yet</h2>
+
+          <p>Bấm biểu tượng trái tim để lưu khóa học yêu thích.</p>
+
+          <Link to="/courses" className="button empty-action">
+            Browse Courses
+          </Link>
+        </div>
+      ) : (
+        <CourseGrid courses={favoriteCourses} />
+      )}
     </section>
   );
 }

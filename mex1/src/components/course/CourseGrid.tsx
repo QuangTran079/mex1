@@ -1,4 +1,9 @@
 import type { Course } from "../../types/course";
+import {
+  useAppDispatch,
+  useAppSelector,
+} from "../../store/hooks";
+import { toggleFavorite } from "../../store/slices/favoritesSlice";
 import CourseCard from "./CourseCard";
 import "./CourseGrid.css";
 
@@ -7,6 +12,12 @@ type CourseGridProps = {
 };
 
 function CourseGrid({ courses }: CourseGridProps) {
+  const dispatch = useAppDispatch();
+
+  const favoriteIds = useAppSelector(
+    (state) => state.favorites.ids,
+  );
+
   if (courses.length === 0) {
     return (
       <div className="course-empty">
@@ -19,7 +30,14 @@ function CourseGrid({ courses }: CourseGridProps) {
   return (
     <div className="course-grid">
       {courses.map((course) => (
-        <CourseCard key={course.id} course={course} />
+        <CourseCard
+          key={course.id}
+          course={course}
+          isFavorite={favoriteIds.includes(course.id)}
+          onToggleFavorite={() => {
+            dispatch(toggleFavorite(course.id));
+          }}
+        />
       ))}
     </div>
   );

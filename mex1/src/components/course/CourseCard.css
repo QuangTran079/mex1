@@ -103,3 +103,34 @@
   color: #2563eb;
   font-size: 16px;
 }
+.course-card-cover {
+  position: relative;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #64748b;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.favorite-button:hover,
+.favorite-button.is-favorite {
+  color: #dc2626;
+}
+
+.favorite-button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}

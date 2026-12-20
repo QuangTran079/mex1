@@ -99,6 +99,6 @@ export const courses: Course[] = [
   },
 ];
 
-export const favoriteCourseIds: number[] = [2, 5, 7];
+// export const favoriteCourseIds: number[] = [2, 5, 7];
 
 // export const enrolledCourseIds: number[] = [1, 2, 3, 4];

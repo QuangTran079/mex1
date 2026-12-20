@@ -4,27 +4,55 @@ import "./CourseCard.css";
 
 type CourseCardProps = {
   course: Course;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 };
 
-function CourseCard({ course }: CourseCardProps) {
+function CourseCard({
+  course,
+  isFavorite,
+  onToggleFavorite,
+}: CourseCardProps) {
   return (
     <article className="course-card">
-      <Link
-        to={`/courses/${course.id}`}
-        className="course-card-image-link"
-        aria-label={`Xem khóa học ${course.title}`}
-      >
-        <img
-          src={course.image}
-          alt={course.title}
-          className="course-card-image"
-          loading="lazy"
-        />
+      <div className="course-card-cover">
+        <Link
+          to={`/courses/${course.id}`}
+          className="course-card-image-link"
+          aria-label={`Xem khóa học ${course.title}`}
+        >
+          <img
+            src={course.image}
+            alt={course.title}
+            className="course-card-image"
+            loading="lazy"
+          />
 
-        <span className="course-card-category">
-          {course.category}
-        </span>
-      </Link>
+          <span className="course-card-category">
+            {course.category}
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className={
+            isFavorite
+              ? "favorite-button is-favorite"
+              : "favorite-button"
+          }
+          onClick={onToggleFavorite}
+          aria-pressed={isFavorite}
+          aria-label={
+            isFavorite
+              ? `Bỏ yêu thích ${course.title}`
+              : `Yêu thích ${course.title}`
+          }
+        >
+          <span aria-hidden="true">
+            {isFavorite ? "♥" : "♡"}
+          </span>
+        </button>
+      </div>
 
       <div className="course-card-body">
         <h2 className="course-card-title">

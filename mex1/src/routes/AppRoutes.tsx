@@ -19,10 +19,10 @@ function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
         <Route path="login" element={<LoginPage />} />
 
         <Route element={<CoursesLoader />}>
+          <Route index element={<HomePage />} />
           <Route path="courses" element={<CoursesPage />} />
 
           <Route path="courses/:id" element={<CourseDetailPage />} />
