@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 import CourseGrid from "../components/course/CourseGrid";
-import { courses } from "../data/courses";
 import { getUserEnrollments } from "../data/enrollments";
-import useAuth from "../hooks/useAuth";
+import { useAppSelector } from "../store/hooks";
 
 function MyCoursesPage() {
-  const { user } = useAuth();
+  const user = useAppSelector(
+    (state) => state.auth.user,
+  );
+
+  const courses = useAppSelector(
+    (state) => state.courses.items,
+  );
 
   const enrollments = user
     ? getUserEnrollments(user.email)
@@ -30,7 +35,9 @@ function MyCoursesPage() {
         <div className="my-courses-empty">
           <h2>Bạn chưa tham gia khóa học nào</h2>
 
-          <p>Khám phá các khóa học để bắt đầu hành trình học tập.</p>
+          <p>
+            Khám phá các khóa học để bắt đầu hành trình học tập.
+          </p>
 
           <Link to="/courses" className="button">
             Browse Courses
