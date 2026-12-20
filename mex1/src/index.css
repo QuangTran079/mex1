@@ -242,3 +242,24 @@ a {
     font-size: 24px;
   }
 }
+.header-user {
+  color: #475569;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.logout-button {
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
