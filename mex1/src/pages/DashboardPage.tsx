@@ -1,9 +1,13 @@
+import useAuth from "../hooks/useAuth";
+
 function DashboardPage() {
+  const { user } = useAuth();
+
   return (
     <section className="page-card">
-      <h1>Welcome back!</h1>
+      <h1>Welcome back, {user?.name}!</h1>
 
-      <p>Đây là trang tổng quan học tập của học viên.</p>
+      <p>Đây là trang tổng quan học tập của bạn.</p>
     </section>
   );
 }

@@ -1,6 +1,9 @@
 import { Link, NavLink } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
 
 function Header() {
+  const { user, isLoggedIn, logout } = useAuth();
+
   return (
     <header className="header">
       <div className="container header-content">
@@ -17,9 +20,23 @@ function Header() {
 
           <NavLink to="/favorites">Favorites</NavLink>
 
-          <NavLink to="/login">Login</NavLink>
+          {isLoggedIn ? (
+            <>
+              <NavLink to="/dashboard">Dashboard</NavLink>
 
-          <NavLink to="/dashboard">Dashboard</NavLink>
+              <span className="header-user">{user?.name}</span>
+
+              <button
+                type="button"
+                className="logout-button"
+                onClick={logout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login">Login</NavLink>
+          )}
         </nav>
       </div>
     </header>
