@@ -1,11 +1,17 @@
 import { Link, useParams } from "react-router-dom";
 import CourseDetail from "../components/course/CourseDetail";
-import { courses } from "../data/courses";
+import { useAppSelector } from "../store/hooks";
 
 function CourseDetailPage() {
   const { id } = useParams();
 
-  const course = courses.find((item) => String(item.id) === id);
+  const courses = useAppSelector(
+    (state) => state.courses.items,
+  );
+
+  const course = courses.find(
+    (item) => String(item.id) === id,
+  );
 
   if (!course) {
     return (

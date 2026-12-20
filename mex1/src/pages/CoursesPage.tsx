@@ -1,7 +1,11 @@
 import CourseGrid from "../components/course/CourseGrid";
-import { courses } from "../data/courses";
+import { useAppSelector } from "../store/hooks";
 
 function CoursesPage() {
+  const courses = useAppSelector(
+    (state) => state.courses.items,
+  );
+
   return (
     <section>
       <div className="page-heading">

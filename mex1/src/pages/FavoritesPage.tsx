@@ -1,7 +1,12 @@
 import CourseGrid from "../components/course/CourseGrid";
-import { courses, favoriteCourseIds } from "../data/courses";
+import { favoriteCourseIds } from "../data/courses";
+import { useAppSelector } from "../store/hooks";
 
 function FavoritesPage() {
+  const courses = useAppSelector(
+    (state) => state.courses.items,
+  );
+
   const favoriteCourses = courses.filter((course) =>
     favoriteCourseIds.includes(course.id),
   );

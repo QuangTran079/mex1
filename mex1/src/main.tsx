@@ -1,16 +1,22 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import AuthProvider from "./context/AuthProvider";
+import { Provider } from "react-redux";
+
 import App from "./App";
+import { store } from "./store/store";
+import { loadCourses } from "./store/slices/coursesSlice";
+import { courses } from "./data/courses";
 import "./index.css";
+
+store.dispatch(loadCourses(courses));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
+    <Provider store={store}>
+      <BrowserRouter>
         <App />
-      </AuthProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 );
