@@ -1,0 +1,26 @@
+.course-data-state {
+  padding: 48px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.course-data-state h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.course-data-state p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.course-data-state .button {
+  margin-top: 24px;
+  border: none;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}

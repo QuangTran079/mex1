@@ -5,11 +5,7 @@ import { Provider } from "react-redux";
 
 import App from "./App";
 import { store } from "./store/store";
-import { loadCourses } from "./store/slices/coursesSlice";
-import { courses } from "./data/courses";
 import "./index.css";
-
-store.dispatch(loadCourses(courses));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
