@@ -6,12 +6,14 @@ type CourseCardProps = {
   course: Course;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  progress?: number;
 };
 
 function CourseCard({
   course,
   isFavorite,
   onToggleFavorite,
+  progress,
 }: CourseCardProps) {
   return (
     <article className="course-card">
@@ -48,9 +50,7 @@ function CourseCard({
               : `Yêu thích ${course.title}`
           }
         >
-          <span aria-hidden="true">
-            {isFavorite ? "♥" : "♡"}
-          </span>
+          {isFavorite ? "♥" : "♡"}
         </button>
       </div>
 
@@ -71,6 +71,24 @@ function CourseCard({
         </div>
 
         <p className="course-card-tag">{course.category}</p>
+
+        {progress !== undefined && (
+          <div className="learning-progress">
+            <div className="progress-label">
+              <span>
+                {progress === 100 ? "Completed" : "Progress"}
+              </span>
+
+              <strong>{progress}%</strong>
+            </div>
+
+            <progress
+              value={progress}
+              max={100}
+              aria-label={`Tiến độ khóa học ${course.title}`}
+            />
+          </div>
+        )}
 
         <div className="course-card-footer">
           <div className="course-card-instructor">

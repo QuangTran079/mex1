@@ -9,9 +9,13 @@ import "./CourseGrid.css";
 
 type CourseGridProps = {
   courses: Course[];
+  progressByCourseId?: Record<number, number>;
 };
 
-function CourseGrid({ courses }: CourseGridProps) {
+function CourseGrid({
+  courses,
+  progressByCourseId = {},
+}: CourseGridProps) {
   const dispatch = useAppDispatch();
 
   const favoriteIds = useAppSelector(
@@ -34,6 +38,7 @@ function CourseGrid({ courses }: CourseGridProps) {
           key={course.id}
           course={course}
           isFavorite={favoriteIds.includes(course.id)}
+          progress={progressByCourseId[course.id]}
           onToggleFavorite={() => {
             dispatch(toggleFavorite(course.id));
           }}

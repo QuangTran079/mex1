@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import CourseGrid from "../components/course/CourseGrid";
-import { getUserEnrollments } from "../data/enrollments";
-import { useAppSelector } from "../store/hooks";
+import {
+  useAppSelector,
+} from "../store/hooks";
 
 function MyCoursesPage() {
   const user = useAppSelector(
@@ -12,17 +13,21 @@ function MyCoursesPage() {
     (state) => state.courses.items,
   );
 
-  const enrollments = user
-    ? getUserEnrollments(user.email)
-    : [];
-
-  const enrolledCourseIds = enrollments.map(
-    (item) => item.courseId,
+  const enrollmentList = useAppSelector((state) =>
+    user ? state.learning.byEmail[user.email] : undefined,
   );
+
+  const enrollments = enrollmentList ?? [];
 
   const myCourses = courses.filter((course) =>
-    enrolledCourseIds.includes(course.id),
+    enrollments.some((item) => item.courseId === course.id),
   );
+
+  const progressByCourseId: Record<number, number> = {};
+
+  enrollments.forEach((item) => {
+    progressByCourseId[item.courseId] = item.progress;
+  });
 
   return (
     <section>
@@ -32,19 +37,20 @@ function MyCoursesPage() {
       </div>
 
       {myCourses.length === 0 ? (
-        <div className="my-courses-empty">
+        <div className="course-empty">
           <h2>Bạn chưa tham gia khóa học nào</h2>
 
-          <p>
-            Khám phá các khóa học để bắt đầu hành trình học tập.
-          </p>
+          <p>Chọn một khóa học và bấm Enroll Now để bắt đầu.</p>
 
-          <Link to="/courses" className="button">
+          <Link to="/courses" className="button empty-action">
             Browse Courses
           </Link>
         </div>
       ) : (
-        <CourseGrid courses={myCourses} />
+        <CourseGrid
+          courses={myCourses}
+          progressByCourseId={progressByCourseId}
+        />
       )}
     </section>
   );

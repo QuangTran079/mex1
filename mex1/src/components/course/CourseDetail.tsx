@@ -1,83 +1,135 @@
 import { Link } from "react-router-dom";
 import type { Course } from "../../types/course";
-import "./CourseDetail.css";
+import type { CourseDetails } from "../../data/courseDetails";
 
 type CourseDetailProps = {
   course: Course;
+  details: CourseDetails;
+  isFavorite: boolean;
+  isEnrolled: boolean;
+  isLoggedIn: boolean;
+  onToggleFavorite: () => void;
+  onEnroll: () => void;
 };
 
-function CourseDetail({ course }: CourseDetailProps) {
+function CourseDetail({
+  course,
+  details,
+  isFavorite,
+  isEnrolled,
+  isLoggedIn,
+  onToggleFavorite,
+  onEnroll,
+}: CourseDetailProps) {
   return (
-    <article className="course-detail">
-      <Link to="/courses" className="course-detail-back">
+    <article className="detail-page">
+      <Link to="/courses" className="detail-back">
         ← Back to Courses
       </Link>
 
-      <header className="course-detail-header">
-        <span className="course-detail-category">
-          {course.category}
-        </span>
+      <header className="detail-hero">
+        <div className="detail-badges">
+          <span>{course.category}</span>
+          <span>Published</span>
+        </div>
 
         <h1>{course.title}</h1>
+        <p>{course.description}</p>
 
-        <p className="course-detail-description">
-          {course.description}
-        </p>
-
-        <div className="course-detail-meta">
-          <span>Instructor: {course.instructor}</span>
+        <div className="detail-meta">
+          <span>{course.instructor}</span>
           <span>{course.lessons} Lessons</span>
           <span>{course.level}</span>
         </div>
       </header>
 
-      <div className="course-detail-content">
-        <section className="course-detail-about">
-          <h2>About This Course</h2>
+      <div className="detail-layout">
+        <div className="detail-information">
+          <section>
+            <h2>About This Course</h2>
+            <p>{details.about}</p>
+          </section>
 
-          <p>{course.description}</p>
+          <section>
+            <h2>What You'll Learn</h2>
 
-          <h2>Course Information</h2>
+            <ul className="detail-outcomes">
+              {details.outcomes.map((outcome) => (
+                <li key={outcome}>
+                  <span aria-hidden="true">✓</span>
+                  {outcome}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          <dl className="course-detail-info">
-            <div>
-              <dt>Category</dt>
-              <dd>{course.category}</dd>
-            </div>
+          <section>
+            <h2>Course Content</h2>
 
-            <div>
-              <dt>Instructor</dt>
-              <dd>{course.instructor}</dd>
-            </div>
+            <p className="muted">
+              Đề cương mẫu gồm {details.modules.length} phần.
+            </p>
 
-            <div>
-              <dt>Lessons</dt>
-              <dd>{course.lessons}</dd>
-            </div>
+            <ol className="detail-modules">
+              {details.modules.map((module) => (
+                <li key={module.id}>
+                  <span>
+                    Module {module.id}: {module.title}
+                  </span>
 
-            <div>
-              <dt>Level</dt>
-              <dd>{course.level}</dd>
-            </div>
-          </dl>
-        </section>
+                  <small>{module.duration}</small>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
 
-        <aside className="course-detail-summary">
-          <img
-            src={course.image}
-            alt={course.title}
-            className="course-detail-image"
-          />
+        <aside className="detail-purchase">
+          <img src={course.image} alt={course.title} />
 
-          <p className="course-detail-price">${course.price}</p>
+          <div className="detail-price-row">
+            <strong>${course.price}</strong>
 
-          <p className="course-detail-summary-text">
-            {course.lessons} lessons · {course.level}
+            <button
+              type="button"
+              className="detail-favorite"
+              onClick={onToggleFavorite}
+              aria-pressed={isFavorite}
+              aria-label={
+                isFavorite
+                  ? "Bỏ yêu thích khóa học"
+                  : "Yêu thích khóa học"
+              }
+            >
+              {isFavorite ? "♥" : "♡"}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="button detail-enroll"
+            onClick={onEnroll}
+            disabled={isEnrolled}
+          >
+            {isEnrolled
+              ? "Already Enrolled"
+              : isLoggedIn
+                ? "Enroll Now"
+                : "Sign in to Enroll"}
+          </button>
+
+          {isEnrolled && (
+            <Link
+              to="/dashboard/my-courses"
+              className="button button-outline detail-my-courses"
+            >
+              View My Courses
+            </Link>
+          )}
+
+          <p className="detail-demo-note">
+            Đăng ký mô phỏng, không phát sinh thanh toán.
           </p>
-
-          <Link to="/courses" className="button">
-            Browse More Courses
-          </Link>
         </aside>
       </div>
     </article>

@@ -23,11 +23,18 @@ function AppRoutes() {
 
         <Route element={<CoursesLoader />}>
           <Route index element={<HomePage />} />
+
           <Route path="courses" element={<CoursesPage />} />
 
-          <Route path="courses/:id" element={<CourseDetailPage />} />
+          <Route
+            path="courses/:id"
+            element={<CourseDetailPage />}
+          />
 
-          <Route path="favorites" element={<FavoritesPage />} />
+          <Route
+            path="favorites"
+            element={<FavoritesPage />}
+          />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
@@ -35,13 +42,17 @@ function AppRoutes() {
 
       <Route element={<PrivateRoute />}>
         <Route path="dashboard" element={<DashboardLayout />}>
-          <Route index element={<DashboardPage />} />
-
           <Route element={<CoursesLoader />}>
-            <Route path="my-courses" element={<MyCoursesPage />} />
+            <Route index element={<DashboardPage />} />
+
+            <Route
+              path="my-courses"
+              element={<MyCoursesPage />}
+            />
           </Route>
 
           <Route path="settings" element={<SettingsPage />} />
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
